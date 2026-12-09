@@ -1,0 +1,25 @@
+{
+  "name": "sentinel-trace",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "description": "Sentinel Trace — AI Missing Person Detection & Smart Tracking System (frontend demo)",
+  "scripts": {
+    "dev": "vite --host 0.0.0.0",
+    "build": "vite build",
+    "build:static": "node scripts/build-static.mjs",
+    "preview": "vite preview --host 0.0.0.0"
+  },
+  "dependencies": {
+    "framer-motion": "^11.11.9",
+    "lucide-react": "^0.451.0",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "react-router-dom": "^6.26.2",
+    "recharts": "^2.12.7"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-react": "^4.3.2",
+    "vite": "^5.4.8"
+  }
+}

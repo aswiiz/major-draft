@@ -1,0 +1,183 @@
+/* ============================================================
+   Dark command-centre theme (Police portal)
+   Scoped overrides: only .portal-dark and its children change, so
+   shared components stay theme-agnostic.
+   ============================================================ */
+.portal-dark {
+  --bg: #08111d;
+  --surface: #0f1c2e;
+  --surface-2: #132238;
+  --surface-3: #182a42;
+  --border: #1e3350;
+  --border-strong: #2b4568;
+  --text: #e9f1fa;
+  --text-soft: #b7c8dc;
+  --text-muted: #8399b2;
+
+  --blue-50: #12263f;
+  --blue-100: #17324f;
+  --green-100: #123322;
+  --amber-100: #3a2a0d;
+  --red-100: #3a1516;
+  --purple-100: #251a44;
+  --cyan-100: #0d2f38;
+
+  --shadow-xs: 0 1px 2px rgba(0, 0, 0, 0.45);
+  --shadow-sm: 0 2px 6px rgba(0, 0, 0, 0.45);
+  --shadow-md: 0 8px 20px rgba(0, 0, 0, 0.5);
+  --shadow-lg: 0 18px 40px rgba(0, 0, 0, 0.6);
+  color-scheme: dark;
+  /* Text inherited from the light-theme body would be near-black here. */
+  color: var(--text);
+}
+
+.portal-dark .topbar {
+  background: rgba(9, 18, 30, 0.94);
+  border-bottom-color: var(--border);
+}
+.portal-dark .topbar-heading { color: var(--text); }
+.portal-dark .icon-btn:hover { background: var(--surface-3); color: var(--text); }
+.portal-dark .icon-btn .unread-dot { border-color: var(--surface); }
+
+.portal-dark .card,
+.portal-dark .statcard,
+.portal-dark .person-card,
+.portal-dark .detection-card,
+.portal-dark .case-hero,
+.portal-dark .alert-card,
+.portal-dark .modal,
+.portal-dark .drawer {
+  background: var(--surface);
+  border-color: var(--border);
+}
+.portal-dark .card-head,
+.portal-dark .card-foot,
+.portal-dark .modal-head,
+.portal-dark .modal-foot,
+.portal-dark .drawer-head,
+.portal-dark .table-actions,
+.portal-dark .toolbar,
+.portal-dark .pagination {
+  border-color: var(--border);
+}
+.portal-dark .card-foot,
+.portal-dark .modal-foot,
+.portal-dark .empty-state-card {
+  background: var(--surface-2);
+}
+
+/* Badges need explicit dark-friendly pairs for contrast. */
+.portal-dark .badge-success { background: rgba(22, 163, 74, 0.18); color: #5ee08b; border-color: rgba(22, 163, 74, 0.35); }
+.portal-dark .badge-warning { background: rgba(245, 158, 11, 0.16); color: #fbbf24; border-color: rgba(245, 158, 11, 0.34); }
+.portal-dark .badge-critical { background: rgba(220, 38, 38, 0.18); color: #f87171; border-color: rgba(220, 38, 38, 0.36); }
+.portal-dark .badge-info { background: rgba(37, 99, 235, 0.2); color: #93b4e8; border-color: rgba(59, 130, 246, 0.38); }
+.portal-dark .badge-neutral { background: var(--surface-3); color: var(--text-soft); border-color: var(--border); }
+.portal-dark .badge-purple { background: rgba(124, 58, 237, 0.2); color: #c4b5fd; border-color: rgba(124, 58, 237, 0.38); }
+.portal-dark .badge-cyan { background: rgba(14, 116, 144, 0.22); color: #67e8f9; border-color: rgba(14, 116, 144, 0.4); }
+
+.portal-dark .callout { background: rgba(37, 99, 235, 0.1); border-color: rgba(59, 130, 246, 0.28); color: #bcd3f5; }
+.portal-dark .callout-warning { background: rgba(245, 158, 11, 0.1); border-color: rgba(245, 158, 11, 0.3); color: #fcd34d; }
+.portal-dark .callout-danger { background: rgba(220, 38, 38, 0.12); border-color: rgba(220, 38, 38, 0.32); color: #fca5a5; }
+.portal-dark .callout-neutral { background: var(--surface-2); border-color: var(--border); color: var(--text-soft); }
+
+.portal-dark table.data { background: var(--surface); }
+.portal-dark table.data thead th { background: var(--surface-2); border-bottom-color: var(--border); color: var(--text-muted); }
+.portal-dark table.data tbody td { border-bottom-color: var(--border); color: var(--text-soft); }
+.portal-dark table.data tbody tr:hover { background: var(--surface-2); }
+
+.portal-dark .input,
+.portal-dark .select,
+.portal-dark .textarea,
+.portal-dark .search-bar input {
+  /* background-color (not the shorthand) so the select chevron keeps its position. */
+  background-color: var(--surface-2);
+  border-color: var(--border-strong);
+  color: var(--text);
+}
+.portal-dark .input::placeholder,
+.portal-dark .textarea::placeholder { color: #6a819c; }
+.portal-dark .select {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%238399b2' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+}
+
+.portal-dark .skeleton {
+  background: linear-gradient(90deg, #142437 25%, #1a2c43 37%, #142437 63%);
+  background-size: 400% 100%;
+}
+.portal-dark .progress { background: var(--surface-3); }
+.portal-dark .timeline::before { background: var(--border); }
+.portal-dark .timeline-marker { background: var(--surface); border-color: var(--border-strong); }
+.portal-dark .timeline-marker.success { background: rgba(22, 163, 74, 0.16); border-color: var(--green-600); color: #4ade80; }
+.portal-dark .timeline-marker.warning { background: rgba(245, 158, 11, 0.14); border-color: var(--amber-600); color: #fbbf24; }
+.portal-dark .timeline-marker.critical { background: rgba(220, 38, 38, 0.16); border-color: var(--red-600); color: #f87171; }
+.portal-dark .timeline-marker.info { background: rgba(37, 99, 235, 0.18); border-color: var(--blue-600); color: #93b4e8; }
+
+.portal-dark .segmented { background: var(--surface-3); }
+.portal-dark .segmented button[aria-pressed='true'] { background: var(--surface); color: var(--text); }
+.portal-dark .tabs { border-bottom-color: var(--border); }
+.portal-dark .tab[aria-selected='true'] { color: #dbe9fb; }
+
+.portal-dark .pagination-controls button { background: var(--surface); border-color: var(--border); color: var(--text-soft); }
+.portal-dark .pagination-controls button[aria-current='page'] { background: var(--blue-600); border-color: var(--blue-600); color: #fff; }
+
+.portal-dark .notif.unread { background: rgba(37, 99, 235, 0.1); }
+.portal-dark .notif { border-bottom-color: var(--border); }
+.portal-dark .notif:hover { background: var(--surface-2); }
+.portal-dark .notif-icon { background: var(--surface-3); color: var(--text-soft); }
+.portal-dark .notif-icon.info { background: rgba(37, 99, 235, 0.18); color: #93b4e8; }
+.portal-dark .notif-icon.success { background: rgba(22, 163, 74, 0.16); color: #4ade80; }
+.portal-dark .notif-icon.warning { background: rgba(245, 158, 11, 0.16); color: #fbbf24; }
+.portal-dark .notif-icon.critical { background: rgba(220, 38, 38, 0.16); color: #f87171; }
+
+.portal-dark .empty-icon { background: var(--surface-3); color: var(--text-soft); }
+.portal-dark .errstate-icon { background: rgba(220, 38, 38, 0.16); color: #f87171; }
+.portal-dark .statcard-icon { background: var(--surface-3); color: var(--text-soft); }
+.portal-dark .statcard-icon.info { background: rgba(37, 99, 235, 0.18); color: #93b4e8; }
+.portal-dark .statcard-icon.success { background: rgba(22, 163, 74, 0.16); color: #4ade80; }
+.portal-dark .statcard-icon.warning { background: rgba(245, 158, 11, 0.16); color: #fbbf24; }
+.portal-dark .statcard-icon.critical { background: rgba(220, 38, 38, 0.16); color: #f87171; }
+
+/* Semantic text colours need lighter stops on the dark surface. */
+.portal-dark .confidence.high .confidence-value,
+.portal-dark .trend.up,
+.portal-dark .text-success { color: #4ade80; }
+.portal-dark .confidence.medium .confidence-value,
+.portal-dark .text-warning { color: #fbbf24; }
+.portal-dark .confidence.low .confidence-value,
+.portal-dark .trend.down,
+.portal-dark .text-critical { color: #f87171; }
+.portal-dark .confidence-bar { background: var(--surface-3); }
+
+.portal-dark .uploader { background: var(--surface-2); border-color: var(--border-strong); }
+.portal-dark .uploader:hover { background: rgba(37, 99, 235, 0.08); }
+.portal-dark .uploader-icon { background: var(--surface); border-color: var(--border); color: #93b4e8; }
+.portal-dark .upload-preview { background: var(--surface); border-color: var(--border); }
+
+.portal-dark .btn { --btn-bg: var(--surface-2); --btn-fg: var(--text); --btn-bd: var(--border-strong); }
+.portal-dark .btn:hover { background: var(--surface-3); }
+.portal-dark .btn-primary { --btn-bg: var(--blue-600); --btn-fg: #fff; --btn-bd: var(--blue-600); }
+.portal-dark .btn-primary:hover { background: var(--blue-700); border-color: var(--blue-700); }
+.portal-dark .btn-accent { --btn-bg: var(--blue-600); --btn-fg: #fff; --btn-bd: var(--blue-600); }
+.portal-dark .btn-ghost { --btn-bg: transparent; --btn-bd: transparent; --btn-fg: var(--text-soft); }
+.portal-dark .btn-ghost:hover { background: var(--surface-3); color: var(--text); }
+
+.portal-dark .sidebar { background: #060e19; border-right: 1px solid #132238; }
+.portal-dark .map-panel { border-color: var(--border); }
+.portal-dark .deflist dt { color: var(--text-muted); }
+.portal-dark .deflist dd { color: var(--text); }
+.portal-dark .case-hero-meta div strong { color: var(--text); }
+.portal-dark .help-center .card { background: var(--surface); }
+.portal-dark .faq-item summary { color: var(--text); }
+.portal-dark .review-block { border-color: var(--border); background: var(--surface-2); }
+.portal-dark .row-item { border-bottom-color: var(--border); }
+.portal-dark .row-item:hover { background: var(--surface-2); }
+.portal-dark .status-row { border-bottom-color: var(--border); }
+.portal-dark .status-row .status-icon { background: var(--surface-3); color: var(--text-soft); }
+.portal-dark .chip { background: var(--surface-2); border-color: var(--border-strong); color: var(--text-soft); }
+.portal-dark .chip.active { background: var(--blue-600); border-color: var(--blue-600); color: #fff; }
+.portal-dark .quick-action { background: var(--surface); border-color: var(--border); }
+.portal-dark .quick-action:hover { background: rgba(37, 99, 235, 0.1); border-color: var(--blue-500); }
+.portal-dark .document-note { background: var(--surface-2); }
+.portal-dark .person-body h3 { color: var(--text); }
+.portal-dark .camera-tile { border-color: #1c3050; }
+.portal-dark .chip:hover { color: var(--text); }
